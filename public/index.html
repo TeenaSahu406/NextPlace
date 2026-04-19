@@ -488,31 +488,91 @@ function updateInterviewQuestionModal(){
   $('interviewQuestionDisplayModal').innerHTML=`<span style="font-size:0.68rem;padding:3px 10px;border-radius:100px;background:rgba(79,142,247,0.15);color:var(--blue);margin-bottom:8px;display:inline-block;">${q.type}</span><br><i class="fas fa-quote-left" style="color:var(--blue);opacity:0.5;margin-right:6px;"></i>${q.q}`;
 }
 
-async function getAIFeedback(){
+function getAIFeedback(){
   const answer=$('answerInputModal').value.trim();
   if(!answer){alert('Write your answer first!');return;}
   const btn=$('getFeedbackBtnModal');
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Analyzing...';
-  const panel=$('aiFeedbackPanelModal');panel.style.display='block';panel.innerText='Analyzing your answer...';
-  const q = interviewQuestions[currentQuestionIdx];
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,messages:[{role:'user',content:`You are an expert placement interviewer at a top tech company.
+  const panel=$('aiFeedbackPanelModal');panel.style.display='block';panel.innerText='';
+  const q=interviewQuestions[currentQuestionIdx];
+  setTimeout(()=>{panel.innerHTML=analyzeFeedback(q,answer);btn.disabled=false;btn.innerHTML='<i class="fas fa-robot"></i> AI Analyze Answer';},800);
+}
 
-Interview Question (${q.type}): "${q.q}"
+function analyzeFeedback(q,ans){
+  const words=ans.trim().split(/\s+/).length;
+  const low=ans.toLowerCase();
+  const type=q.type;
+  let score=5, strengths=[], improve=[], tip='';
 
-Candidate's Answer: "${answer}"
+  // Length scoring
+  if(words<30){score-=2;improve.push('Answer bahut chota hai — kam se kam 80-100 words likho');}
+  else if(words>=80)score+=1;
+  if(words>=120)score+=1;
 
-Provide structured feedback in this exact format:
-✅ STRENGTHS: [What the candidate did well — be specific]
-🔧 IMPROVEMENTS: [2-3 concrete things to improve — be direct and actionable]
-💡 BETTER APPROACH: [Give a model answer snippet or key points they missed]
-🎯 SCORE: [X/10] — [One-line verdict]
+  // STAR check for HR/Behavioral
+  if(type==='HR'||type==='Behavioral'){
+    const hasSituation=low.includes('project')||low.includes('team')||low.includes('when')||low.includes('once')||low.includes('time');
+    const hasAction=low.includes('i did')||low.includes('i took')||low.includes('i solved')||low.includes('i decided')||low.includes('mene')||low.includes('i handled');
+    const hasResult=low.includes('result')||low.includes('helped')||low.includes('improved')||low.includes('success')||low.includes('learned')||low.includes('finally');
+    if(hasSituation)strengths.push('Context/Situation diya hai — acha start');
+    else improve.push('Situation set karo — kab aur kahan hua batao');
+    if(hasAction)strengths.push('Apna action clearly describe kiya');
+    else improve.push('Apna specific action batao — "I did X" clearly likho');
+    if(hasResult)strengths.push('Result/outcome mention kiya');
+    else improve.push('Result add karo — kya hua uske baad? Kya seekha?');
+    tip='STAR format use karo: Situation → Task → Action → Result. Interviewer specific examples chahta hai, generic nahi.';
+    score+=hasSituation?1:0;score+=hasAction?1:0;score+=hasResult?1:0;
+  }
 
-Be direct, constructive, and specific. Focus on content quality, structure, and relevance.`}]})});
-    const data=await res.json();
-    panel.innerText=data.content?.[0]?.text||'Could not get feedback.';
-  }catch(e){panel.innerText='⚠️ AI feedback unavailable. Check your connection.';}
-  btn.disabled=false;btn.innerHTML='<i class="fas fa-robot"></i> AI Analyze Answer';
+  // Technical questions
+  if(type==='Technical'||type==='DSA'){
+    const hasCode=low.includes('o(')||low.includes('function')||low.includes('array')||low.includes('node')||low.includes('pointer')||low.includes('complexity')||low.includes('algorithm');
+    const hasExample=low.includes('example')||low.includes('for instance')||low.includes('like')||low.includes('e.g');
+    if(hasCode)strengths.push('Technical terms / complexity mention kiye');
+    else improve.push('Technical depth add karo — time/space complexity batao');
+    if(hasExample)strengths.push('Example deke explain kiya');
+    else improve.push('Real example ya code snippet add karo');
+    tip='Technical answer mein: concept → example → complexity → edge cases — is order mein explain karo.';
+    score+=hasCode?1:0;score+=hasExample?1:0;
+  }
+
+  // Design questions
+  if(type==='Design'){
+    const hasScale=low.includes('scale')||low.includes('database')||low.includes('server')||low.includes('load')||low.includes('cache')||low.includes('api');
+    const hasComponents=low.includes('component')||low.includes('service')||low.includes('storage')||low.includes('queue')||low.includes('hash');
+    if(hasScale)strengths.push('Scalability/infra ka dhyan rakha');
+    else improve.push('Scalability discuss karo — millions of users handle kaise hoga?');
+    if(hasComponents)strengths.push('System components mention kiye');
+    else improve.push('Components clearly define karo — DB, API, Cache, Queue etc.');
+    tip='System design mein: Requirements → High-level design → Components → Scalability → Trade-offs.';
+    score+=hasScale?1:0;score+=hasComponents?1:0;
+  }
+
+  // General confidence/clarity
+  const hasConfidence=!low.includes('i dont know')||!low.includes('not sure')||!low.includes('maybe');
+  if(words>50&&hasConfidence)strengths.push('Answer confidently likha hai');
+
+  // Cap score
+  score=Math.max(1,Math.min(10,score));
+  const emoji=score>=8?'🏆':score>=6?'👍':score>=4?'📚':'⚠️';
+  const verdict=score>=8?'Excellent — ready for interview!':score>=6?'Good — thoda polish karo':score>=4?'Average — zyada practice chahiye':'Weak — fundamentals revise karo';
+
+  if(!strengths.length)strengths.push('Answer attempt kiya — yahi pehla step hai');
+  if(!improve.length)improve.push('Aur specific details add karo');
+
+  return `<div style="line-height:2;white-space:pre-wrap;">
+<b style="color:var(--green)">✅ STRENGTHS:</b>
+${strengths.map(s=>'  • '+s).join('\n')}
+
+<b style="color:var(--orange)">🔧 IMPROVEMENTS:</b>
+${improve.map(i=>'  • '+i).join('\n')}
+
+<b style="color:var(--cyan)">💡 TIP:</b>
+  ${tip||'Answers mein real-life examples aur numbers add karo — interviewers specifics pasand karte hain.'}
+
+<b style="color:var(--purple)">🎯 SCORE: ${score}/10</b> ${emoji}
+<span style="color:var(--text-muted);font-size:0.78rem">${verdict}</span>
+</div>`;
 }
 
 function attachGlobalEvents(){
