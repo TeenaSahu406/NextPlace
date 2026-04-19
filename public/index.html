@@ -86,47 +86,37 @@ textarea { resize:none;border-radius:14px; }
 .resource-item { background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:0.2s;font-size:0.8rem;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:6px; }
 .resource-item i { font-size:1.4rem; }
 .resource-item:hover { background:rgba(79,142,247,0.12);border-color:rgba(79,142,247,0.4);color:var(--blue); }
-
-/* ---- Quiz One-by-One Styles ---- */
-.quiz-card {
-  background:rgba(79,142,247,0.06);
-  border:1px solid rgba(79,142,247,0.15);
-  border-radius:20px;
-  padding:24px;
-  animation: fadeSlide 0.3s ease;
-}
+.quiz-card { background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.15);border-radius:20px;padding:24px;animation:fadeSlide 0.3s ease; }
 @keyframes fadeSlide { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
 .quiz-progress-bar { height:4px;background:rgba(255,255,255,0.08);border-radius:4px;margin-bottom:20px;overflow:hidden; }
 .quiz-progress-fill { height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:4px;transition:width 0.4s ease; }
 .quiz-step-label { font-size:0.7rem;color:var(--text-muted);margin-bottom:14px; }
 .quiz-q-text { font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--text);line-height:1.5; }
-.quiz-opt-btn {
-  width:100%;text-align:left;background:rgba(255,255,255,0.03);
-  border:1px solid var(--glass-border);border-radius:12px;padding:11px 14px;
-  font-size:0.82rem;color:var(--text-muted);cursor:pointer;margin-bottom:8px;
-  transition:all 0.2s;font-family:'DM Sans',sans-serif;
-}
+.quiz-opt-btn { width:100%;text-align:left;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:12px;padding:11px 14px;font-size:0.82rem;color:var(--text-muted);cursor:pointer;margin-bottom:8px;transition:all 0.2s;font-family:'DM Sans',sans-serif; }
 .quiz-opt-btn:hover { background:rgba(79,142,247,0.12);border-color:rgba(79,142,247,0.4);color:var(--text); }
 .quiz-opt-btn.correct { background:rgba(52,211,153,0.15);border-color:var(--green);color:var(--green);font-weight:600; }
 .quiz-opt-btn.wrong { background:rgba(248,113,113,0.12);border-color:var(--red);color:var(--red); }
+.quiz-opt-btn.selected-mood { background:rgba(79,142,247,0.15);border-color:var(--blue);color:var(--blue);font-weight:600; }
 .quiz-opt-btn.disabled { pointer-events:none;opacity:0.5; }
-.quiz-emoji-display { font-size:4rem;text-align:center;margin:12px 0;display:block; }
 .quiz-result-block { text-align:center;padding:20px 10px; }
 .quiz-result-block .score-big { font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;margin:8px 0; }
-
-/* Mood display */
-.mood-emoji-big { font-size:3.5rem;text-align:center;display:block;margin:8px 0; transition:all 0.3s; }
-.mood-label { text-align:center;font-size:0.85rem;color:var(--text-muted);margin-bottom:12px; }
-
 .task-item { display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:12px;padding:9px 12px;margin:6px 0;font-size:0.82rem; }
 .task-btn { background:none;border:none;cursor:pointer;opacity:0.5;transition:0.2s;color:var(--text);padding:2px 5px; }
 .task-btn:hover { opacity:1; }
 .ai-panel { margin-top:14px;background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.2);border-radius:16px;padding:16px;display:none;font-size:0.82rem;line-height:1.8;white-space:pre-wrap;color:var(--text-muted); }
 .night-btn { margin-top:10px;width:100%;background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.2);border-radius:12px;padding:9px;color:var(--purple);cursor:pointer;font-size:0.82rem;font-family:'DM Sans',sans-serif;transition:0.2s; }
 .night-btn:hover { background:rgba(167,139,250,0.16); }
-.wellness-alert { background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);border-radius:14px;padding:12px;margin-top:10px;font-size:0.78rem;color:var(--red);display:flex;align-items:center;gap:8px; }
-.wellness-good { background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);border-radius:14px;padding:10px;margin-top:10px;font-size:0.78rem;color:var(--green);display:flex;align-items:center;gap:8px; }
-.wellness-mid { background:rgba(251,146,60,0.08);border:1px solid rgba(251,146,60,0.2);border-radius:14px;padding:10px;margin-top:10px;font-size:0.78rem;color:var(--orange);display:flex;align-items:center;gap:8px; }
+.wellness-alert { background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);border-radius:14px;padding:14px;margin-top:12px;font-size:0.8rem;color:var(--red);display:flex;flex-direction:column;gap:10px; }
+.wellness-good { background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);border-radius:14px;padding:12px;margin-top:10px;font-size:0.8rem;color:var(--green); }
+.wellness-mid { background:rgba(251,146,60,0.08);border:1px solid rgba(251,146,60,0.2);border-radius:14px;padding:12px;margin-top:10px;font-size:0.8rem;color:var(--orange); }
+.helpline-box { background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.25);border-radius:14px;padding:14px;margin-top:12px; }
+.helpline-box .hl-title { font-size:0.75rem;color:var(--red);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px; }
+.helpline-item { display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(248,113,113,0.1);font-size:0.78rem; }
+.helpline-item:last-child { border-bottom:none; }
+.helpline-item .org { color:var(--text-muted); }
+.helpline-item .num { color:var(--red);font-weight:700;font-family:'Syne',sans-serif; }
+.doc-cta-btn { width:100%;background:linear-gradient(135deg,#dc2626,#f87171);border:none;color:white;cursor:pointer;font-weight:700;padding:12px 20px;border-radius:14px;font-size:0.88rem;margin-top:4px;font-family:'DM Sans',sans-serif;transition:all 0.2s;box-shadow:0 4px 20px rgba(248,113,113,0.3); }
+.doc-cta-btn:hover { transform:translateY(-2px);box-shadow:0 6px 28px rgba(248,113,113,0.45); }
 footer { text-align:center;padding:32px;font-size:0.7rem;color:var(--text-dim);position:relative;z-index:1; }
 @media(max-width:700px) { .grid{padding:0 16px} .resource-grid{grid-template-columns:repeat(2,1fr)} nav{padding:12px 16px} .streak-hero .streak-num{font-size:3rem} }
 </style>
@@ -169,7 +159,7 @@ footer { text-align:center;padding:32px;font-size:0.7rem;color:var(--text-dim);p
     </div>
     <div class="feature-grid">
       <div class="feature-card" onclick="openModal('resourceModal')"><span class="feature-icon">📚</span><h3>Resource Vault</h3><p>LeetCode · GFG · Striver · more</p></div>
-      <div class="feature-card" onclick="openModal('moodModal')"><span class="feature-icon">🧠</span><h3>Mood & Wellness</h3><p>Track mood · 10-question quiz</p></div>
+      <div id="moodFeatureCard" class="feature-card"><span class="feature-icon">🧠</span><h3>Mood & Wellness</h3><p>Track mood · 10-question quiz</p></div>
       <div class="feature-card" onclick="openModal('interviewModal')"><span class="feature-icon">🎤</span><h3>Mock Interview</h3><p>AI-powered question & feedback</p></div>
       <div class="feature-card" onclick="openModal('taskModal')"><span class="feature-icon">✅</span><h3>Daily Task Manager</h3><p>Add & track your daily goals</p></div>
     </div>
@@ -209,13 +199,12 @@ footer { text-align:center;padding:32px;font-size:0.7rem;color:var(--text-dim);p
   </div>
 </div></div>
 
-<!-- Mood Modal -->
+<!-- ===================== MOOD MODAL ===================== -->
 <div id="moodModal" class="modal"><div class="modal-box">
   <button class="modal-close" onclick="closeModal('moodModal')"><i class="fas fa-times"></i></button>
-  <h2>🧠 Mood & Wellness</h2>
-  <p class="sub">Answer a few questions — we'll detect your mood and suggest next steps</p>
+  <h2>🧠 Mood & Wellness Check</h2>
+  <p class="sub">10 questions — we'll detect your current mental state</p>
   <div id="moodQuizArea"></div>
-  <button id="talkCounselorBtnModal" class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px;"><i class="fas fa-phone-alt"></i> Book Counselor</button>
 </div></div>
 
 <!-- Interview Modal -->
@@ -244,7 +233,7 @@ footer { text-align:center;padding:32px;font-size:0.7rem;color:var(--text-dim);p
   <div id="emptyTasks" style="text-align:center;padding:24px;color:var(--text-dim);font-size:0.8rem;"><i class="fas fa-check-double" style="font-size:1.5rem;display:block;margin-bottom:6px;"></i>No tasks yet</div>
 </div></div>
 
-<!-- Weekly Quiz Modal (one-by-one) -->
+<!-- Weekly Quiz Modal -->
 <div id="weeklyQuizModal" class="modal"><div class="modal-box">
   <button class="modal-close" onclick="closeModal('weeklyQuizModal')"><i class="fas fa-times"></i></button>
   <h2 id="quizModalTitle">🎯 Weekly Challenge</h2>
@@ -252,13 +241,38 @@ footer { text-align:center;padding:32px;font-size:0.7rem;color:var(--text-dim);p
   <div id="weeklyQuizBody"></div>
 </div></div>
 
-<!-- Doctor Modal -->
+<!-- ===================== DOCTOR MODAL ===================== -->
 <div id="doctorModal" class="modal"><div class="modal-box">
   <button class="modal-close" onclick="closeModal('doctorModal')"><i class="fas fa-times"></i></button>
-  <h2>🩺 Book a Session</h2><p class="sub">Licensed counselors · Confidential · Free for students</p>
+  <h2>🩺 Talk to Someone</h2>
+  <p class="sub">Confidential · Free · Students ke liye banaya gaya hai</p>
+
+  <!-- Emergency helplines -->
+  <div class="helpline-box">
+    <div class="hl-title"><i class="fas fa-phone-volume"></i> Immediate Help — 24/7 Free Helplines</div>
+    <div class="helpline-item"><span class="org">iCall (TISS)</span><span class="num">9152987821</span></div>
+    <div class="helpline-item"><span class="org">Vandrevala Foundation</span><span class="num">1860-2662-345</span></div>
+    <div class="helpline-item"><span class="org">SNEHI (Chennai)</span><span class="num">044-24640050</span></div>
+    <div class="helpline-item"><span class="org">iCall WhatsApp</span><span class="num">9152987821</span></div>
+  </div>
+
+  <p style="font-size:0.78rem;color:var(--text-muted);margin:14px 0 8px;">Or book a counselor session — they'll reach out within 1 hour:</p>
   <input type="text" id="docName" placeholder="Your Name">
-  <input type="text" id="docDate" placeholder="Preferred Date &amp; Time">
-  <button id="confirmBookingBtn" class="btn btn-primary" style="width:100%;margin-top:12px;padding:11px;"><i class="fas fa-calendar-check"></i> Confirm Booking</button>
+  <input type="text" id="docDate" placeholder="Preferred Date & Time (e.g. Tomorrow 5pm)">
+  <select id="docReason">
+    <option value="">Concern kya hai? (Optional)</option>
+    <option>Placement anxiety / pressure</option>
+    <option>Low mood / feeling hopeless</option>
+    <option>Sleep problems</option>
+    <option>Peer pressure / comparison</option>
+    <option>Family stress</option>
+    <option>Panic attacks</option>
+    <option>Other</option>
+  </select>
+  <button id="confirmBookingBtn" class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px;font-size:0.88rem;">
+    <i class="fas fa-calendar-check"></i> Book Free Session
+  </button>
+  <p style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin-top:10px;">❤️ Tumhari details 100% confidential rahegi</p>
 </div></div>
 
 <script>
@@ -291,131 +305,179 @@ function bootDashboard(){$('landingHero').style.display='none';$('dashboardConte
 
 // DATA
 let streak=0,lastPracticeDate=null,leaderboard=[],groupsMessages={},currentGroup='DSA Warriors (Night 10pm)',tasks=[],currentQuestionIdx=0;
+
 const interviewQuestions=[
-  {q:"Tell me about yourself — your 60-second pitch as a fresher.", type:"HR"},
-  {q:"Describe a time you solved a difficult bug or technical problem. What was your approach?", type:"Technical"},
-  {q:"Why do you want to join this company specifically? What excites you about us?", type:"HR"},
-  {q:"Explain the concept of Dynamic Programming with a real example from your projects.", type:"Technical"},
-  {q:"Tell me about a group project conflict. How did you resolve it?", type:"Behavioral"},
-  {q:"What is the difference between a process and a thread? When would you use each?", type:"Technical"},
-  {q:"Design a URL shortener like bit.ly. Walk me through your system design.", type:"Design"},
-  {q:"How do you handle multiple deadlines? Give a real example from college.", type:"Behavioral"},
-  {q:"Reverse a linked list. Now explain your time and space complexity.", type:"DSA"},
-  {q:"Tell me about a time you failed. What did you learn from it?", type:"HR"},
-  {q:"What is ACID in databases? Give an example of where Atomicity matters.", type:"Technical"},
-  {q:"Walk me through your final year project — what problem does it solve?", type:"Project"}
+  {q:"Tell me about yourself — your 60-second pitch as a fresher.",type:"HR"},
+  {q:"Describe a time you solved a difficult bug or technical problem. What was your approach?",type:"Technical"},
+  {q:"Why do you want to join this company specifically? What excites you about us?",type:"HR"},
+  {q:"Explain the concept of Dynamic Programming with a real example from your projects.",type:"Technical"},
+  {q:"Tell me about a group project conflict. How did you resolve it?",type:"Behavioral"},
+  {q:"What is the difference between a process and a thread? When would you use each?",type:"Technical"},
+  {q:"Design a URL shortener like bit.ly. Walk me through your system design.",type:"Design"},
+  {q:"How do you handle multiple deadlines? Give a real example from college.",type:"Behavioral"},
+  {q:"Reverse a linked list. Now explain your time and space complexity.",type:"DSA"},
+  {q:"Tell me about a time you failed. What did you learn from it?",type:"HR"},
+  {q:"What is ACID in databases? Give an example of where Atomicity matters.",type:"Technical"},
+  {q:"Walk me through your final year project — what problem does it solve?",type:"Project"}
 ];
 
-// ---- ONE-BY-ONE QUIZ ENGINE ----
+// =============================================
+// MOOD QUIZ — 10 questions, one by one
+// =============================================
+const moodQuizQuestions = [
+  {q:"How often do you feel overwhelmed by placement prep?",emoji:"💆",opts:["😰 Daily — it's too much","😕 Sometimes, manageable","🙂 Rarely, I'm coping fine","😄 Never, feeling great!"],scores:[0,4,8,12]},
+  {q:"Are you getting 7+ hours of sleep most nights?",emoji:"🌙",opts:["😴 Never, barely sleeping","😟 Rarely","🙂 Mostly yes","😊 Always, I prioritize it"],scores:[0,3,7,10]},
+  {q:"Do you have someone to talk to when you're stressed?",emoji:"🤝",opts:["😞 No one at all","🤷 One person maybe","🙂 A few friends","😄 Strong support system"],scores:[0,4,7,10]},
+  {q:"How regularly are you taking breaks during study?",emoji:"☕",opts:["🚫 Never, grinding non-stop","😬 Rarely","🙂 Sometimes","✅ Regularly, I schedule them"],scores:[0,2,5,8]},
+  {q:"Do you feel hopeless about your placement chances?",emoji:"🎯",opts:["😰 Yes, always","😕 Often","🙂 Rarely","💪 Never, I'm confident"],scores:[0,3,7,10]},
+  {q:"Are you eating well and exercising regularly?",emoji:"🥗",opts:["❌ Neither","🍔 Eating OK but no exercise","🏃 Exercising but bad diet","✅ Both, going strong"],scores:[0,2,5,8]},
+  {q:"How often do you negatively compare yourself to peers?",emoji:"🔍",opts:["😰 Constantly","😟 Often","🙂 Rarely","💪 Never"],scores:[0,2,5,8]},
+  {q:"Can you focus for 1+ hour without losing concentration?",emoji:"🧠",opts:["❌ Impossible","😬 Very hard","🙂 Usually yes","✅ Easily!"],scores:[0,3,6,8]},
+  {q:"Do you feel proud of your daily progress?",emoji:"⭐",opts:["😞 Never","🤷 Rarely","🙂 Often","🌟 Always!"],scores:[0,3,6,9]},
+  {q:"How confident are you about the placement season?",emoji:"💼",opts:["😰 Very low, scared","😟 Low, worried","🙂 Moderate, trying","🚀 High, let's go!"],scores:[0,3,6,9]},
+];
+
+// quiz engine (shared for mood + weekly)
 function createQuizEngine(questions, onComplete, opts={}) {
-  let idx = 0, score = 0, userAnswers = [];
+  let idx = 0, score = 0;
   const isScored = opts.scored !== false;
+  const container = opts.container || $('weeklyQuizBody');
 
   function render() {
-    const container = opts.container || $('weeklyQuizBody');
-    if(idx >= questions.length) {
-      showResult(container); return;
-    }
+    if(idx >= questions.length) { onComplete(score, container); return; }
     const q = questions[idx];
-    const pct = Math.round((idx/questions.length)*100);
+    const pct = Math.round((idx / questions.length) * 100);
     container.innerHTML = `
       <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
-      <div class="quiz-step-label">${q.label||('Question '+(idx+1)+' of '+questions.length)}</div>
+      <div class="quiz-step-label">Question ${idx+1} of ${questions.length}</div>
       <div class="quiz-card">
-        ${q.emoji?`<span class="quiz-emoji-display">${q.emoji}</span>`:''}
+        ${q.emoji ? `<div style="font-size:3rem;text-align:center;margin-bottom:10px;">${q.emoji}</div>` : ''}
         <div class="quiz-q-text">${q.q}</div>
-        ${q.opts.map((o,i)=>`<button class="quiz-opt-btn" data-idx="${i}" onclick="quizSelect(this,${i})">${o}</button>`).join('')}
+        ${q.opts.map((o,i)=>`<button class="quiz-opt-btn" onclick="quizPick(this,${i})">${o}</button>`).join('')}
       </div>`;
   }
 
-  window.quizSelect = function(btn, chosen) {
+  window.quizPick = function(btn, chosen) {
     const q = questions[idx];
     const allBtns = btn.parentElement.querySelectorAll('.quiz-opt-btn');
-    allBtns.forEach(b=>b.classList.add('disabled'));
+    allBtns.forEach(b => b.classList.add('disabled'));
+
     if(isScored) {
-      if(chosen === q.ans) { btn.classList.add('correct'); score += q.points||1; }
+      // MCQ — right/wrong
+      if(chosen === q.ans) { btn.classList.add('correct'); score += q.points || 1; }
       else { btn.classList.add('wrong'); allBtns[q.ans].classList.add('correct'); }
     } else {
-      btn.style.border='1px solid var(--blue)'; btn.style.color='var(--blue)';
-      score += q.scores ? q.scores[chosen] : chosen;
+      // Mood — score based
+      btn.classList.add('selected-mood');
+      score += q.scores[chosen];
     }
-    userAnswers.push(chosen);
-    setTimeout(()=>{ idx++; render(); }, 900);
+    setTimeout(() => { idx++; render(); }, 800);
   };
 
-  function showResult(container) {
-    if(onComplete) onComplete(score, userAnswers, container);
-  }
-
   render();
-  return { getScore:()=>score };
 }
 
-// ---- MOOD QUIZ (10 questions, one by one) ----
-const moodQuizQuestions = [
-  {q:"How often do you feel overwhelmed by placement prep?", opts:["😰 Daily — it's too much","😕 Sometimes, manageable","🙂 Rarely, I'm coping fine","😄 Never, feeling great!"], scores:[0,4,8,12], emoji:"💆"},
-  {q:"Are you getting 7+ hours of sleep most nights?", opts:["😴 Never, barely sleeping","😟 Rarely","🙂 Mostly yes","😊 Always, I prioritize it"], scores:[0,3,7,10], emoji:"🌙"},
-  {q:"Do you have someone to talk to when you're stressed?", opts:["😞 No one at all","🤷 One person maybe","🙂 A few friends","😄 Strong support system"], scores:[0,4,7,10], emoji:"🤝"},
-  {q:"How regularly are you taking breaks during study?", opts:["🚫 Never, grinding non-stop","😬 Rarely","🙂 Sometimes","✅ Regularly, I schedule them"], scores:[0,2,5,8], emoji:"☕"},
-  {q:"Do you feel hopeless about your placement chances?", opts:["😰 Yes, always","😕 Often","🙂 Rarely","💪 Never, I'm confident"], scores:[0,3,7,10], emoji:"🎯"},
-  {q:"Are you eating well and exercising?", opts:["❌ Neither","🍔 Eating OK but no exercise","🏃 Exercising but bad diet","✅ Both, going strong"], scores:[0,2,5,8], emoji:"🥗"},
-  {q:"How often do you negatively compare yourself to peers?", opts:["😰 Constantly","😟 Often","🙂 Rarely","💪 Never"], scores:[0,2,5,8], emoji:"🔍"},
-  {q:"Can you focus for 1+ hour without losing concentration?", opts:["❌ Impossible","😬 Very hard","🙂 Usually yes","✅ Easily!"], scores:[0,3,6,8], emoji:"🧠"},
-  {q:"Do you feel proud of your daily progress?", opts:["😞 Never","🤷 Rarely","🙂 Often","🌟 Always!"], scores:[0,3,6,9], emoji:"⭐"},
-  {q:"How confident are you about the placement season?", opts:["😰 Very low, scared","😟 Low, worried","🙂 Moderate, trying","🚀 High, let's go!"], scores:[0,3,6,9], emoji:"💼"},
-];
-
-function renderMoodQuiz() {
-  const area = $('moodQuizArea');
-  area.innerHTML = '';
-  let moodScore = 0;
-
-  createQuizEngine(moodQuizQuestions, (score, answers, container) => {
-    moodScore = score;
-    showMoodResult(score, container);
-  }, { container: area, scored: false });
-}
-
+// MOOD RESULT — with doctor suggestion for low scores
 function showMoodResult(score, container) {
-  let emoji, label, color, cssClass, action;
-  if(score >= 75) {
-    emoji = '🌟😄🔥'; label = 'Excellent Mental Health!'; color = 'var(--green)'; cssClass = 'wellness-good';
-    action = `<div class="wellness-good" style="margin-top:14px;"><i class="fas fa-check-circle"></i> You're in great shape mentally! Keep this energy. Stay consistent and crush placement season! 💪</div>`;
-  } else if(score >= 50) {
-    emoji = '🙂😊'; label = 'Moderate — Keep Going!'; color = 'var(--orange)'; cssClass = 'wellness-mid';
-    action = `<div class="wellness-mid" style="margin-top:14px;"><i class="fas fa-exclamation-circle"></i> You're managing, but take more breaks and talk to friends. Try journaling or a walk daily. You've got this!</div>`;
-  } else if(score >= 25) {
-    emoji = '😕😟'; label = 'Stressed — Need Support'; color = 'var(--orange)'; cssClass = 'wellness-mid';
-    action = `<div class="wellness-alert" style="margin-top:14px;"><i class="fas fa-heart"></i> High stress detected. Please talk to someone — a friend, mentor, or counselor. You don't have to fight this alone. <button onclick="openModal('doctorModal');closeModal('moodModal')" style="background:none;border:none;color:var(--red);cursor:pointer;font-weight:700;margin-left:8px;">📞 Book Free Counselor</button></div>`;
-  } else {
-    emoji = '😰💔'; label = 'Critical — Please Seek Help'; color = 'var(--red)'; cssClass = '';
-    action = `<div class="wellness-alert" style="margin-top:14px;"><i class="fas fa-exclamation-triangle"></i> We're worried about you. Your mental health matters more than any placement. <button onclick="openModal('doctorModal');closeModal('moodModal')" style="background:none;border:none;color:var(--red);cursor:pointer;font-weight:700;margin-left:8px;">🩺 Book Counselor Now — It's Free</button></div>`;
-  }
   const maxScore = 92;
+  let emoji, label, color, actionHTML;
+
+  if(score >= 75) {
+    emoji = '🌟😄🔥';
+    label = 'Excellent Mental Health!';
+    color = 'var(--green)';
+    actionHTML = `
+      <div class="wellness-good">
+        <div><i class="fas fa-check-circle"></i> <b>You're doing great!</b> Excellent mental state — keep this energy through placement season.</div>
+        <div style="font-size:0.75rem;margin-top:4px;">Stay consistent. If you ever feel low — we're here! 💪</div>
+      </div>`;
+
+  } else if(score >= 50) {
+    emoji = '🙂😊';
+    label = 'Moderate — Kuch dhyan chahiye';
+    color = 'var(--orange)';
+    actionHTML = `
+      <div class="wellness-mid">
+        <div><i class="fas fa-exclamation-circle"></i> <b>You're managing</b>, but pay a little more attention to yourself.</div>
+        <div style="font-size:0.75rem;margin-top:6px;">Try a 10-min walk or journaling daily. Talk to friends — don't stay alone.</div>
+      </div>
+      <button onclick="openModal('doctorModal')" class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px;"><i class="fas fa-phone-alt"></i> Optional: Talk to a Counselor</button>`;
+
+  } else if(score >= 25) {
+    emoji = '😕😟';
+    label = 'Stressed — Support chahiye';
+    color = 'var(--orange)';
+    actionHTML = `
+      <div class="wellness-alert">
+        <div><i class="fas fa-heart"></i> <b>High stress detected.</b> This is normal — but don't ignore it.</div>
+        <div style="font-size:0.75rem;">Don't stay alone. Talk to a friend, mentor, or counselor today.</div>
+        <button onclick="closeModal('moodModal');openModal('doctorModal')" class="doc-cta-btn">🩺 Talk to a Counselor — Free</button>
+        <div class="helpline-box" style="margin-top:0;">
+          <div class="hl-title"><i class="fas fa-phone-volume"></i> You can call right now</div>
+          <div class="helpline-item"><span class="org">iCall (TISS)</span><span class="num">9152987821</span></div>
+          <div class="helpline-item"><span class="org">Vandrevala Foundation</span><span class="num">1860-2662-345</span></div>
+        </div>
+      </div>`;
+
+  } else {
+    // Critical — depressed state
+    emoji = '😰💔';
+    label = 'Critical — Please Help Lo';
+    color = 'var(--red)';
+    actionHTML = `
+      <div class="wellness-alert">
+        <div><i class="fas fa-exclamation-triangle"></i> <b>We're concerned about you.</b></div>
+        <div style="font-size:0.82rem;line-height:1.7;"><b>You matter more than any placement.</b> What you're feeling is real — and seeking help is absolutely the right decision. Please don't stay alone.</div>
+        <button onclick="closeModal('moodModal');openModal('doctorModal')" class="doc-cta-btn">🩺 Book a Counselor Now — It's Free</button>
+        <div class="helpline-box" style="margin-top:0;">
+          <div class="hl-title"><i class="fas fa-phone-volume"></i> 24/7 Free Helplines — Call Now</div>
+          <div class="helpline-item"><span class="org">iCall (TISS)</span><span class="num">9152987821</span></div>
+          <div class="helpline-item"><span class="org">Vandrevala Foundation</span><span class="num">1860-2662-345</span></div>
+          <div class="helpline-item"><span class="org">SNEHI (Chennai)</span><span class="num">044-24640050</span></div>
+        </div>
+      </div>`;
+
+    // Auto open doctor modal after 2 seconds
+    setTimeout(() => {
+      closeModal('moodModal');
+      openModal('doctorModal');
+    }, 2200);
+  }
+
   container.innerHTML = `
     <div class="quiz-result-block">
       <span style="font-size:3rem;">${emoji}</span>
       <div class="score-big" style="color:${color}">${score}<span style="font-size:1.2rem;color:var(--text-muted)">/${maxScore}</span></div>
       <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;">${label}</div>
     </div>
-    ${action}`;
-  localStorage.setItem(`pn_mood_${currentUser?.email}`, score);
+    ${actionHTML}
+    <button onclick="renderMoodQuiz()" class="btn btn-ghost btn-sm" style="width:100%;margin-top:14px;font-size:0.75rem;">🔄 Retake Quiz</button>`;
+
+  if(currentUser) localStorage.setItem(`pn_mood_${currentUser.email}`, score);
 }
 
-// ---- WEEKLY CHALLENGE (one-by-one, scored) ----
+function renderMoodQuiz() {
+  const area = $('moodQuizArea');
+  area.innerHTML = '';
+  createQuizEngine(moodQuizQuestions, (score, container) => {
+    showMoodResult(score, container);
+  }, { container: area, scored: false });
+}
+
+// ---- WEEKLY CHALLENGE ----
 const weeklyQuestions=[
   {q:'Which data structure is best for implementing an LRU Cache?',opts:['Stack','HashMap + Doubly Linked List','Heap','Queue'],ans:1,points:20},
   {q:'What is the time complexity of Merge Sort?',opts:['O(n²)','O(n log n)','O(log n)','O(n)'],ans:1,points:20},
   {q:'What does ACID stand for in DBMS?',opts:['Atomicity Consistency Isolation Durability','Access Control Integrity Data','Async Commit Index Delay','None of the above'],ans:0,points:20},
   {q:'Which CPU scheduling algorithm can cause starvation?',opts:['Round Robin','FCFS','Priority Scheduling (non-preemptive)','SJF'],ans:2,points:20},
-  {q:'Two pipes fill a tank in 6 and 8 hours respectively. How long together?',opts:['3.43 hrs','3.2 hrs','3.0 hrs','2.8 hrs'],ans:0,points:20},
+  {q:'Two pipes fill a tank in 6 and 8 hours. How long together?',opts:['3.43 hrs','3.2 hrs','3.0 hrs','2.8 hrs'],ans:0,points:20},
 ];
 
 function launchWeeklyQuiz(){
   $('quizModalTitle').innerText='🎯 Weekly Challenge';
-  $('quizModalSub').innerText='5 MCQs — DSA · OS · DBMS · Aptitude — one at a time';
+  $('quizModalSub').innerText='5 MCQs — DSA · OS · DBMS · Aptitude';
   $('weeklyQuizBody').innerHTML='';
-  createQuizEngine(weeklyQuestions, (score, answers, container) => {
+  createQuizEngine(weeklyQuestions, (score, container) => {
     const correct = score/20;
     container.innerHTML = `
       <div class="quiz-result-block">
@@ -430,7 +492,7 @@ function launchWeeklyQuiz(){
   openModal('weeklyQuizModal');
 }
 
-// DATA FUNCTIONS
+// ---- DATA FUNCTIONS ----
 function loadUserData(){
   if(!currentUser)return;
   const em=currentUser.email;
@@ -484,7 +546,7 @@ function saveTasks(){localStorage.setItem(`pn_tasks_${currentUser.email}`,JSON.s
 function addTaskModal(){const v=$('taskInputModal').value.trim();if(v){tasks.unshift({text:v,done:false});saveTasks();renderTasksModal();$('taskInputModal').value='';}}
 
 function updateInterviewQuestionModal(){
-  const q = interviewQuestions[currentQuestionIdx];
+  const q=interviewQuestions[currentQuestionIdx];
   $('interviewQuestionDisplayModal').innerHTML=`<span style="font-size:0.68rem;padding:3px 10px;border-radius:100px;background:rgba(79,142,247,0.15);color:var(--blue);margin-bottom:8px;display:inline-block;">${q.type}</span><br><i class="fas fa-quote-left" style="color:var(--blue);opacity:0.5;margin-right:6px;"></i>${q.q}`;
 }
 
@@ -502,64 +564,41 @@ function analyzeFeedback(q,ans){
   const words=ans.trim().split(/\s+/).length;
   const low=ans.toLowerCase();
   const type=q.type;
-  let score=5, strengths=[], improve=[], tip='';
-
-  // Length scoring
-  if(words<30){score-=2;improve.push('Answer bahut chota hai — kam se kam 80-100 words likho');}
+  let score=5,strengths=[],improve=[],tip='';
+  if(words<30){score-=2;improve.push('Answer too short — write at least 80-100 words');}
   else if(words>=80)score+=1;
   if(words>=120)score+=1;
-
-  // STAR check for HR/Behavioral
   if(type==='HR'||type==='Behavioral'){
-    const hasSituation=low.includes('project')||low.includes('team')||low.includes('when')||low.includes('once')||low.includes('time');
-    const hasAction=low.includes('i did')||low.includes('i took')||low.includes('i solved')||low.includes('i decided')||low.includes('mene')||low.includes('i handled');
-    const hasResult=low.includes('result')||low.includes('helped')||low.includes('improved')||low.includes('success')||low.includes('learned')||low.includes('finally');
-    if(hasSituation)strengths.push('Context/Situation diya hai — acha start');
-    else improve.push('Situation set karo — kab aur kahan hua batao');
-    if(hasAction)strengths.push('Apna action clearly describe kiya');
-    else improve.push('Apna specific action batao — "I did X" clearly likho');
-    if(hasResult)strengths.push('Result/outcome mention kiya');
-    else improve.push('Result add karo — kya hua uske baad? Kya seekha?');
-    tip='STAR format use karo: Situation → Task → Action → Result. Interviewer specific examples chahta hai, generic nahi.';
+    const hasSituation=low.includes('project')||low.includes('team')||low.includes('when')||low.includes('once');
+    const hasAction=low.includes('i did')||low.includes('i took')||low.includes('i solved')||low.includes('i handled');
+    const hasResult=low.includes('result')||low.includes('helped')||low.includes('improved')||low.includes('learned');
+    if(hasSituation)strengths.push('Good context/situation provided');else improve.push('Set the situation — when and where did it happen');
+    if(hasAction)strengths.push('Your action is clearly described');else improve.push('State your specific action — "I did X" clearly');
+    if(hasResult)strengths.push('Result/outcome mentioned');else improve.push('Add the result — what happened after? What did you learn?');
+    tip='Use STAR format: Situation → Task → Action → Result.';
     score+=hasSituation?1:0;score+=hasAction?1:0;score+=hasResult?1:0;
   }
-
-  // Technical questions
   if(type==='Technical'||type==='DSA'){
-    const hasCode=low.includes('o(')||low.includes('function')||low.includes('array')||low.includes('node')||low.includes('pointer')||low.includes('complexity')||low.includes('algorithm');
-    const hasExample=low.includes('example')||low.includes('for instance')||low.includes('like')||low.includes('e.g');
-    if(hasCode)strengths.push('Technical terms / complexity mention kiye');
-    else improve.push('Technical depth add karo — time/space complexity batao');
-    if(hasExample)strengths.push('Example deke explain kiya');
-    else improve.push('Real example ya code snippet add karo');
-    tip='Technical answer mein: concept → example → complexity → edge cases — is order mein explain karo.';
+    const hasCode=low.includes('o(')||low.includes('complexity')||low.includes('algorithm')||low.includes('array');
+    const hasExample=low.includes('example')||low.includes('like')||low.includes('e.g');
+    if(hasCode)strengths.push('Technical terms / complexity mentioned');else improve.push('Add time/space complexity');
+    if(hasExample)strengths.push('Explained with an example');else improve.push('Add a real example or code snippet');
+    tip='Technical answer: concept → example → complexity → edge cases.';
     score+=hasCode?1:0;score+=hasExample?1:0;
   }
-
-  // Design questions
   if(type==='Design'){
-    const hasScale=low.includes('scale')||low.includes('database')||low.includes('server')||low.includes('load')||low.includes('cache')||low.includes('api');
-    const hasComponents=low.includes('component')||low.includes('service')||low.includes('storage')||low.includes('queue')||low.includes('hash');
-    if(hasScale)strengths.push('Scalability/infra ka dhyan rakha');
-    else improve.push('Scalability discuss karo — millions of users handle kaise hoga?');
-    if(hasComponents)strengths.push('System components mention kiye');
-    else improve.push('Components clearly define karo — DB, API, Cache, Queue etc.');
-    tip='System design mein: Requirements → High-level design → Components → Scalability → Trade-offs.';
+    const hasScale=low.includes('scale')||low.includes('database')||low.includes('cache')||low.includes('api');
+    const hasComponents=low.includes('service')||low.includes('storage')||low.includes('queue');
+    if(hasScale)strengths.push('Scalability considered');else improve.push('Discuss scalability — how will it handle millions of users?');
+    if(hasComponents)strengths.push('System components mentioned');else improve.push('Define components clearly — DB, API, Cache, Queue');
+    tip='System design: Requirements → HLD → Components → Scalability → Trade-offs.';
     score+=hasScale?1:0;score+=hasComponents?1:0;
   }
-
-  // General confidence/clarity
-  const hasConfidence=!low.includes('i dont know')||!low.includes('not sure')||!low.includes('maybe');
-  if(words>50&&hasConfidence)strengths.push('Answer confidently likha hai');
-
-  // Cap score
   score=Math.max(1,Math.min(10,score));
   const emoji=score>=8?'🏆':score>=6?'👍':score>=4?'📚':'⚠️';
-  const verdict=score>=8?'Excellent — ready for interview!':score>=6?'Good — thoda polish karo':score>=4?'Average — zyada practice chahiye':'Weak — fundamentals revise karo';
-
-  if(!strengths.length)strengths.push('Answer attempt kiya — yahi pehla step hai');
-  if(!improve.length)improve.push('Aur specific details add karo');
-
+  const verdict=score>=8?'Excellent — ready for interview!':score>=6?'Good — polish it a bit more':score>=4?'Average — needs more practice':'Weak — revise your fundamentals';
+  if(!strengths.length)strengths.push('You attempted the answer — that is the first step');
+  if(!improve.length)improve.push('Add more specific details');
   return `<div style="line-height:2;white-space:pre-wrap;">
 <b style="color:var(--green)">✅ STRENGTHS:</b>
 ${strengths.map(s=>'  • '+s).join('\n')}
@@ -568,7 +607,7 @@ ${strengths.map(s=>'  • '+s).join('\n')}
 ${improve.map(i=>'  • '+i).join('\n')}
 
 <b style="color:var(--cyan)">💡 TIP:</b>
-  ${tip||'Answers mein real-life examples aur numbers add karo — interviewers specifics pasand karte hain.'}
+  ${tip||'Add real-life examples and numbers — interviewers love specifics.'}
 
 <b style="color:var(--purple)">🎯 SCORE: ${score}/10</b> ${emoji}
 <span style="color:var(--text-muted);font-size:0.78rem">${verdict}</span>
@@ -586,12 +625,19 @@ function attachGlobalEvents(){
   $('getFeedbackBtnModal')?.addEventListener('click',getAIFeedback);
   $('addTaskBtnModal')?.addEventListener('click',addTaskModal);
   $('taskInputModal')?.addEventListener('keydown',e=>{if(e.key==='Enter')addTaskModal();});
-  $('talkCounselorBtnModal')?.addEventListener('click',()=>openModal('doctorModal'));
-  $('confirmBookingBtn')?.addEventListener('click',()=>{const n=$('docName').value.trim();if(!n){alert('Enter name');return;}alert(`✅ Booked, ${n}! Counselor will reach out in 1 hour. Stay strong ❤️`);closeModal('doctorModal');});
 
-  // Open mood quiz when modal opens
-  document.querySelector('[onclick="openModal(\'moodModal\')"]')?.addEventListener('click', ()=>{
-    setTimeout(renderMoodQuiz, 100);
+  // Mood card click
+  $('moodFeatureCard')?.addEventListener('click',()=>{
+    openModal('moodModal');
+    setTimeout(renderMoodQuiz, 80);
+  });
+
+  // Doctor booking
+  $('confirmBookingBtn')?.addEventListener('click',()=>{
+    const n=$('docName').value.trim();
+    if(!n){alert('Please enter your name');return;}
+    alert(`❤️ ${n}, your booking is confirmed!\n\nA counselor will reach out within 1 hour.\nIf you need immediate help:\niCall: 9152987821\nVandrevala: 1860-2662-345`);
+    closeModal('doctorModal');
   });
 }
 
@@ -621,7 +667,6 @@ function attachGlobalEvents(){
       <div class="modal-link" id="gotoRegisterFromLogin">New user? <span>Create account</span></div>
     </div></div>`);
 
-  // Landing buttons — only open modal on explicit click
   $('openRegisterBtn')?.addEventListener('click',()=>openModal('registerModal'));
   $('openLoginBtn')?.addEventListener('click',()=>openModal('loginModal'));
 
@@ -650,14 +695,7 @@ function attachGlobalEvents(){
   $('gotoRegisterFromLogin')?.addEventListener('click',()=>{closeModal('loginModal');openModal('registerModal');});
 })();
 
-// Mood modal opens → render quiz
-const moodCard = document.querySelector('[onclick="openModal(\'moodModal\')"]');
-if(moodCard) {
-  const orig = moodCard.getAttribute('onclick');
-  moodCard.onclick = () => { openModal('moodModal'); setTimeout(renderMoodQuiz, 80); };
-}
-
-window.openModal=openModal;window.closeModal=closeModal;window.toggleTask=toggleTask;window.deleteTask=deleteTask;
+window.openModal=openModal;window.closeModal=closeModal;window.toggleTask=toggleTask;window.deleteTask=deleteTask;window.renderMoodQuiz=renderMoodQuiz;
 </script>
 </body>
 </html>
